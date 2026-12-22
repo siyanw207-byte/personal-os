@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>个人管理系统 · PERSONAL OS</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#27364b;--text:#e9eef7;--muted:#91a0b5;--blue:#78aef7;--cyan:#67d4d0;--green:#75cba2;--amber:#e9b96b;--red:#ef8585;--shadow:0 14px 40px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1b3450 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;padding:25px 16px;background:#0d1726dd;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}
+.brand{padding:5px 10px 25px}.brand small{color:var(--cyan);letter-spacing:.18em;font-size:10px;font-weight:800}.brand h1{font-size:20px;margin:7px 0 2px;letter-spacing:.04em}.brand p{margin:0;color:var(--muted);font-size:11px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab8cb;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#1b2a40;color:#fff}.nav .ico{width:19px;text-align:center;color:var(--blue)}
+.side-foot{margin-top:auto;padding:13px 10px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+main{padding:30px clamp(16px,3vw,42px) 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.16em;font-weight:700}.top h2{font-size:26px;margin:3px 0}.top p{color:var(--muted);margin:0;font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:9px}.btn.primary{background:#3768a5;border-color:#4a80c0}.btn.ghost{background:transparent}.btn.danger{color:#ffaaaa}.btn.small{padding:6px 9px;font-size:12px}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,#172438,#111c2c);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:14px;margin:0 0 13px}.metric{font-size:27px;font-weight:750;letter-spacing:-.04em}.metric-sub{font-size:11px;color:var(--muted);margin-top:3px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.card-head h3{margin:0}.muted{color:var(--muted)}.tiny{font-size:11px}.bar{height:7px;background:#25354a;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6d9ee8,#69d0c7);border-radius:99px}.subject-list{display:grid;gap:12px}.subject-row{display:grid;grid-template-columns:62px 1fr 42px;gap:10px;align-items:center}.subject-row b{font-size:13px}.subject-row .bar{height:6px}.subject-row em{font-style:normal;color:var(--muted);font-size:11px;text-align:right}
+.section{display:none}.section.active{display:block}.section-title{margin:0 0 5px;font-size:22px}.section-desc{color:var(--muted);margin:0 0 20px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spacer{flex:1}.pill{font-size:10px;border:1px solid #35516d;border-radius:99px;padding:3px 8px;color:#a9c7ed}.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:12px;color:#b8c5d6}.field input,.field textarea,.field select,.inline-input{width:100%;background:#0d1725;color:var(--text);border:1px solid #304158;border-radius:8px;padding:10px;outline:none}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#6d9ee8}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px 8px;border-bottom:1px solid #27364b;text-align:left;vertical-align:middle}th{color:var(--muted);font-weight:600}td strong{font-size:13px}.status{border-radius:99px;padding:3px 7px;font-size:10px;background:#263b50;color:#b7d6fa}.status.done{background:#173b34;color:#8fe0bd}.status.partial{background:#44351e;color:#f0c77f}
+.task{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #26364a}.task:last-child{border:0}.task input{accent-color:#72b9a1;margin-top:4px}.task .task-text{flex:1}.task.done .task-text{text-decoration:line-through;color:#8190a4}.timeline{display:grid;gap:0}.time-item{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #27364b}.time-item time{color:var(--cyan);font-size:12px;font-variant-numeric:tabular-nums}.time-item b{font-size:13px}.time-item small{display:block;color:var(--muted);font-size:11px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #34465e;border-radius:10px}.notice{padding:12px 14px;border-radius:10px;background:#1a2b40;border:1px solid #304761;color:#bfd3ea;font-size:12px;margin-bottom:14px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:7px 10px;font-size:12px}.tabs button.active{background:#263d59;color:white}
+.mobile-nav{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;left:-270px;width:245px;transition:.2s;box-shadow:var(--shadow)}.side.open{left:0}.mobile-nav{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}main{padding-top:18px}}
+@media(max-width:560px){.top{align-items:flex-start}.top h2{font-size:22px}.top-actions{justify-content:flex-end}.three{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.card{padding:14px}.metric{font-size:24px}.time-item{grid-template-columns:88px 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" id="sidebar">
+ <div class="brand"><small>PERSONAL OPERATING SYSTEM</small><h1>个人管理系统</h1><p>学习 · 生活 · 复盘 · 成长</p></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>总览仪表盘</button>
+  <button data-page="schedule"><span class="ico">◷</span>日程与任务</button>
+  <button data-page="subjects"><span class="ico">▤</span>六科学业</button>
+  <button data-page="records"><span class="ico">✎</span>每日记录</button>
+  <button data-page="life"><span class="ico">◉</span>生活管理</button>
+  <button data-page="goals"><span class="ico">◎</span>目标与复盘</button>
+  <button data-page="archive"><span class="ico">▣</span>个人档案</button>
+  <button data-page="data"><span class="ico">⇅</span>数据与备份</button>
+ </nav>
+ <div class="side-foot">LOCAL-FIRST · 数据保存在当前浏览器<br><span id="saveState">自动保存已开启</span></div>
+</aside>
+<main>
+<header class="top">
+ <div><div class="eyebrow">YOUR PERSONAL CONTROL CENTER</div><h2 id="pageTitle">总览仪表盘</h2><p id="todayLine"></p></div>
+ <div class="top-actions"><button class="btn mobile-nav" id="menuBtn">☰</button><button class="btn" id="quickAdd">＋ 快速任务</button></div>
+</header>
+
+<section class="section active" id="dashboard">
+ <div class="grid stats">
+  <div class="card"><div class="muted tiny">今日任务完成率</div><div class="metric" id="dashRate">0%</div><div class="metric-sub" id="dashTaskSub">尚未记录任务</div></div>
+  <div class="card"><div class="muted tiny">今日学习时长</div><div class="metric" id="dashStudy">0h</div><div class="metric-sub">根据每日记录统计</div></div>
+  <div class="card"><div class="muted tiny">连续记录天数</div><div class="metric" id="dashStreak">0</div><div class="metric-sub">以有记录的日期计算</div></div>
+  <div class="card"><div class="muted tiny">当前阶段</div><div class="metric" style="font-size:18px">六科稳步推进</div><div class="metric-sub">以真实掌握情况为准</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="card-head"><h3>六科学业概览</h3><button class="btn small" data-goto="subjects">管理学科 →</button></div><div class="subject-list" id="dashSubjects"></div></div>
+  <div class="card"><div class="card-head"><h3>今日计划</h3><button class="btn small" data-goto="schedule">查看日程 →</button></div><div id="dashTasks"></div></div>
+ </div>
+ <div class="grid two" style="margin-top:15px">
+  <div class="card"><h3>固定日程 · 当前基准</h3><div class="timeline" id="dashTimeline"></div></div>
+  <div class="card"><h3>最近复盘</h3><div id="dashReview" class="muted tiny">还没有复盘记录。完成一天后，在「目标与复盘」中留下记录。</div></div>
+ </div>
+</section>
+
+<section class="section" id="schedule">
+ <h3 class="section-title">日程与任务</h3><p class="section-desc">维护固定时间块，并管理当天可执行的任务。计划是参考，不是惩罚工具。</p>
+ <div class="grid two">
+  <div class="card"><div class="card-head"><h3>固定日程</h3><button class="btn small" id="resetSchedule">恢复基准日程</button></div><div id="scheduleList" class="timeline"></div></div>
+  <div class="card"><h3>新增任务</h3><form id="taskForm"><div class="field"><label>任务内容</label><input id="taskTitle" required placeholder="例如：完成化学平衡专题训练"></div><div class="form-grid"><div class="field"><label>所属科目 / 领域</label><select id="taskArea"><option>数学</option><option>物理</option><option>化学</option><option>生物</option><option>语文</option><option>英语</option><option>生活</option><option>其他</option></select></div><div class="field"><label>优先级</label><select id="taskPriority"><option>重要</option><option>普通</option><option>可延后</option></select></div></div><div class="field"><label>预计时长（分钟）</label><input id="taskMinutes" type="number" min="5" step="5" value="45"></div><button class="btn primary" type="submit">加入今日任务</button></form><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="card-head"><h3>今日任务清单</h3><span class="pill" id="taskCount">0 项</span></div><div id="taskList"></div></div>
+ </div>
+</section>
+
+<section class="section" id="subjects">
+ <h3 class="section-title">六科学业管理</h3><p class="section-desc">记录分数、目标、模块进度和真实掌握程度。百分比由你主动维护，不会把“看完”自动算成“掌握”。</p>
+ <div class="notice">当前预置了历史规划中的参考成绩。请在首次使用时核对并修改，所有数据均可编辑。</div>
+ <div class="grid three" id="subjectCards"></div>
+ <div class="card" style="margin-top:15px"><div class="card-head"><h3>新增知识模块</h3><span class="muted tiny">用于追踪章节、专题或题型</span></div><form id="moduleForm" class="form-grid"><div class="field"><label>科目</label><select id="moduleSubject"></select></div><div class="field"><label>模块名称</label><input id="moduleName" required placeholder="例如：遗传规律与伴性遗传"></div><div class="field"><label>掌握程度（0–100%）</label><input id="moduleProgress" type="number" min="0" max="100" value="0"></div><div class="field"><label>状态</label><select id="moduleStatus"><option>待学习</option><option>学习中</option><option>待复习</option><option>已掌握</option></select></div><div><button class="btn primary" type="submit">添加模块</button></div></form></div>
+ <div class="card" style="margin-top:15px"><div class="card-head"><h3>知识模块台账</h3><select id="moduleFilter" class="inline-input" style="width:auto"><option value="全部">全部科目</option></select></div><div style="overflow:auto"><table><thead><tr><th>科目</th><th>模块</th><th>进度</th><th>状态</th><th>操作</th></tr></thead><tbody id="moduleTable"></tbody></table></div></div>
+</section>
+
+<section class="section" id="records">
+ <h3 class="section-title">每日记录</h3><p class="section-desc">记录实际投入和结果，区分计划时间、有效学习与掌握程度。</p>
+ <div class="grid two">
+  <div class="card"><h3>填写今日记录</h3><form id="recordForm">
+   <div class="form-grid"><div class="field"><label>日期</label><input id="recordDate" type="date" required></div><div class="field"><label>总学习时长（小时）</label><input id="recordHours" type="number" min="0" max="18" step=".25" value="0"></div><div class="field"><label>睡眠时长（小时）</label><input id="recordSleep" type="number" min="0" max="16" step=".25" value="7.5"></div><div class="field"><label>精力状态</label><select id="recordEnergy"><option>正常</option><option>很好</option><option>疲惫</option><option>较差</option></select></div></div>
+   <div class="field"><label>今日六科执行情况</label><div id="recordSubjects" class="form-grid"></div></div>
+   <div class="field"><label>今日有效进展</label><textarea id="recordProgress" placeholder="具体完成了哪些知识模块、题型或训练？"></textarea></div>
+   <div class="field"><label>主要问题 / 明日调整</label><textarea id="recordIssue" placeholder="记录阻碍、错因和下一步动作，不做自我批判。"></textarea></div>
+   <button class="btn primary" type="submit">保存每日记录</button>
+  </form></div>
+  <div class="card"><h3>历史记录</h3><div id="recordHistory"></div></div>
+ </div>
+</section>
+
+<section class="section" id="life">
+ <h3 class="section-title">生活管理</h3><p class="section-desc">管理生活的基础变量，不追求完美数据，关注长期趋势和可持续性。</p>
+ <div class="grid two">
+  <div class="card"><h3>今日生活记录</h3><form id="lifeForm"><div class="form-grid"><div class="field"><label>日期</label><input id="lifeDate" type="date"></div><div class="field"><label>睡眠时长（小时）</label><input id="lifeSleep" type="number" step=".25" min="0" max="16" value="7.5"></div><div class="field"><label>运动时长（分钟）</label><input id="lifeExercise" type="number" min="0" max="300" value="30"></div><div class="field"><label>精力</label><select id="lifeEnergy"><option>正常</option><option>很好</option><option>疲惫</option><option>较差</option></select></div><div class="field"><label>情绪状态</label><select id="lifeMood"><option>平稳</option><option>愉快</option><option>焦虑</option><option>低落</option><option>烦躁</option><option>混合 / 说不清</option></select></div><div class="field"><label>自由时间（分钟）</label><input id="lifeFree" type="number" min="0" value="60"></div></div><div class="field"><label>生活备注</label><textarea id="lifeNote" placeholder="饮食、休息、社交、需要留意的事情……"></textarea></div><button class="btn primary" type="submit">保存生活记录</button></form></div>
+  <div class="card"><h3>最近生活记录</h3><div id="lifeHistory"></div><div class="notice" style="margin-top:14px">状态记录用于观察自己的节奏，不用于给自己打分。若持续疲惫，优先调整负荷和休息。</div></div>
+ </div>
+</section>
+
+<section class="section" id="goals">
+ <h3 class="section-title">目标与复盘</h3><p class="section-desc">把方向转化为可验证的阶段成果。目标需要有期限、衡量标准和下一步动作。</p>
+ <div class="grid two">
+  <div class="card"><h3>新增目标</h3><form id="goalForm"><div class="field"><label>目标</label><input id="goalTitle" required placeholder="例如：完成高中生物第一轮复习"></div><div class="form-grid"><div class="field"><label>领域</label><select id="goalArea"><option>高考</option><option>生活</option><option>成长</option><option>职业规划</option></select></div><div class="field"><label>截止日期</label><input id="goalDue" type="date"></div></div><div class="field"><label>衡量标准</label><input id="goalMetric" placeholder="例如：专题测试正确率达到80%"></div><button class="btn primary" type="submit">创建目标</button></form><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>目标清单</h3><div id="goalList"></div></div>
+  <div class="card"><h3>每日 / 每周复盘</h3><form id="reviewForm"><div class="field"><label>复盘日期</label><input id="reviewDate" type="date"></div><div class="field"><label>本阶段有效的做法</label><textarea id="reviewGood" placeholder="哪些安排确实有效？"></textarea></div><div class="field"><label>需要调整的地方</label><textarea id="reviewChange" placeholder="只写具体问题，不做笼统评价。"></textarea></div><div class="field"><label>下一步最重要的行动</label><textarea id="reviewNext" placeholder="下一步做什么，何时完成？"></textarea></div><button class="btn primary" type="submit">保存复盘</button></form><div id="reviewHistory" style="margin-top:15px"></div></div>
+ </div>
+</section>
+
+<section class="section" id="archive">
+ <h3 class="section-title">个人档案</h3><p class="section-desc">集中保存相对稳定的背景、长期方向和重要约束，方便未来规划时调用。</p>
+ <div class="card"><form id="profileForm"><div class="form-grid"><div class="field"><label>当前阶段</label><input id="profileStage" placeholder="例如：高三备考"></div><div class="field"><label>所在地 / 时区（可选）</label><input id="profileLocation" placeholder="例如：中国大陆 / UTC+8"></div><div class="field"><label>长期教育目标</label><input id="profileEducation" placeholder="例如：本科、硕士规划"></div><div class="field"><label>职业关注方向</label><input id="profileCareer" placeholder="例如：计算机、AI、电子信息"></div></div><div class="field"><label>长期目标与原则</label><textarea id="profilePrinciples" placeholder="希望长期坚持的方向、做事原则……"></textarea></div><div class="field"><label>当前限制与资源</label><textarea id="profileConstraints" placeholder="时间、设备、资料、预算、支持条件等"></textarea></div><div class="field"><label>其他重要信息</label><textarea id="profileOther"></textarea></div><button class="btn primary" type="submit">保存个人档案</button></form></div>
+</section>
+
+<section class="section" id="data">
+ <h3 class="section-title">数据与备份</h3><p class="section-desc">数据默认保存在当前浏览器的本地存储中。请定期导出备份；清理浏览器数据可能导致记录丢失。</p>
+ <div class="grid two">
+  <div class="card"><h3>数据备份</h3><p class="muted tiny">导出完整 JSON 文件，可在另一台设备或未来版本中导入。</p><div class="row"><button class="btn primary" id="exportBtn">导出全部数据</button><label class="btn" for="importFile">导入备份</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="muted tiny" id="backupInfo" style="margin-top:14px"></p></div>
+  <div class="card"><h3>数据范围</h3><ul class="muted tiny" style="padding-left:18px;line-height:2"><li>六科成绩、目标分数和知识模块</li><li>固定日程与每日任务</li><li>每日学习记录与生活记录</li><li>阶段目标、复盘和个人档案</li></ul><button class="btn danger" id="clearBtn">清空本地全部数据</button><p class="muted tiny">清空前请先导出备份。此操作无法撤销。</p></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>关于本版本</h3><p class="muted tiny">这是一个单机优先的个人管理网站原型。无需账号或服务器即可在当前浏览器使用；静态部署后也可通过网址访问，但浏览器本地数据不会自动跨设备同步。云同步、账号体系和多设备冲突处理属于后续扩展。</p></div>
+</section>
+</main></div>
+<script>
+const KEY='personal_os_v1';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaultSchedule=[
+ ['06:40–08:00','语文 / 英语积累、晨跑与冲洗','语文英语'],
+ ['08:10–11:10','数学','数学'],
+ ['11:15–11:45','语文 / 英语专项做题','语文英语'],
+ ['12:00–12:40','午睡','休息'],
+ ['12:40–15:40','物理','物理'],
+ ['15:40–18:20','化学','化学'],
+ ['18:20–20:50','生物','生物'],
+ ['20:50–21:15','健身、洗澡','运动'],
+ ['21:20–22:40','语文 / 英语积累、理解与记忆','语文英语']
+];
+const defaults={
+ subjects:[
+ {name:'语文',score:110,target:125,progress:0,note:'阅读、作文、基础积累与答题规范'},
+ {name:'数学',score:90,target:135,progress:0,note:'基础巩固、专题突破、综合训练'},
+ {name:'英语',score:125,target:140,progress:0,note:'词汇、阅读、语法、写作、听力'},
+ {name:'物理',score:65,target:95,progress:0,note:'知识体系、模型、实验与综合应用'},
+ {name:'化学',score:70,target:93,progress:0,note:'知识框架、方程式、实验、有机与推断'},
+ {name:'生物',score:70,target:92,progress:0,note:'教材知识、概念辨析、实验与遗传'}
+ ],schedule:defaultSchedule,tasks:[],modules:[],records:[],life:[],goals:[],reviews:[],
+ profile:{stage:'高三备考',location:'',education:'',career:'',principles:'',constraints:'',other:''}
+};
+let data=load();
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v?{...structuredClone(defaults),...v}:structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('saveState').textContent='最近保存：'+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});renderAll()}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const navNames={dashboard:'总览仪表盘',schedule:'日程与任务',subjects:'六科学业',records:'每日记录',life:'生活管理',goals:'目标与复盘',archive:'个人档案',data:'数据与备份'};
+function go(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=navNames[page];$('sidebar').classList.remove('open');}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('todayLine').textContent=new Date().toLocaleDateString('zh-CN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function renderSchedule(){const html=data.schedule.map(s=>`<div class="time-item"><time>${esc(s[0])}</time><div><b>${esc(s[1])}</b><small>${esc(s[2])}</small></div></div>`).join('');$('scheduleList').innerHTML=html;$('dashTimeline').innerHTML=data.schedule.slice(0,6).map(s=>`<div class="time-item"><time>${esc(s[0])}</time><div><b>${esc(s[1])}</b></div></div>`).join('')}
+function renderTasks(){let tasks=data.tasks.filter(t=>t.date===today());$('taskCount').textContent=tasks.length+' 项';$('taskList').innerHTML=tasks.length?tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div class="task-text"><b>${esc(t.title)}</b><div class="tiny muted">${esc(t.area)} · ${t.minutes}分钟 · ${esc(t.priority)}</div></div><button class="btn small ghost" onclick="deleteTask('${t.id}')">×</button></div>`).join(''):'<div class="empty">今天还没有任务。可以从右侧添加。</div>';let done=tasks.filter(t=>t.done).length;$('dashRate').textContent=(tasks.length?Math.round(done/tasks.length*100):0)+'%';$('dashTaskSub').textContent=`${done} / ${tasks.length} 项完成`;$('dashTasks').innerHTML=tasks.length?tasks.slice(0,5).map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div class="task-text">${esc(t.title)}<div class="tiny muted">${esc(t.area)} · ${t.minutes}分钟</div></div></div>`).join(''):'<div class="empty">尚未添加今日任务</div>'}
+window.toggleTask=(id,v)=>{let t=data.tasks.find(x=>x.id===id);if(t){t.done=v;save()}};window.deleteTask=id=>{data.tasks=data.tasks.filter(x=>x.id!==id);save()};
+function renderSubjects(){const cards=data.subjects.map(s=>`<div class="card"><div class="card-head"><h3>${esc(s.name)}</h3><span class="pill">目标 ${s.target}</span></div><div class="row" style="align-items:end"><div><div class="metric">${s.score}</div><div class="metric-sub">当前参考分</div></div><div class="spacer"></div><button class="btn small" onclick="editSubject('${s.name}')">编辑</button></div><div class="bar" style="margin:13px 0 7px"><span style="width:${Math.max(0,Math.min(100,s.progress))}%"></span></div><div class="tiny muted">知识掌握进度 ${s.progress}%</div><p class="tiny muted">${esc(s.note||'尚未填写学科重点')}</p></div>`).join('');$('subjectCards').innerHTML=cards;$('dashSubjects').innerHTML=data.subjects.map(s=>`<div class="subject-row"><b>${esc(s.name)}</b><div><div class="bar"><span style="width:${Math.max(0,Math.min(100,s.progress))}%"></span></div><div class="tiny muted">${s.score}分 → 目标${s.target}分</div></div><em>${s.progress}%</em></div>`).join('');$('moduleSubject').innerHTML=data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('');$('moduleFilter').innerHTML='<option>全部</option>'+data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('');renderModules()}
+window.editSubject=name=>{let s=data.subjects.find(x=>x.name===name);let score=prompt(`${name}：当前分数`,s.score);if(score===null)return;let target=prompt(`${name}：目标分数`,s.target);if(target===null)return;let progress=prompt(`${name}：整体掌握进度（0-100）`,s.progress);if(progress===null)return;s.score=Number(score)||0;s.target=Number(target)||0;s.progress=Math.max(0,Math.min(100,Number(progress)||0));save()};
+function renderModules(){let f=$('moduleFilter').value||'全部';let list=data.modules.filter(m=>f==='全部'||m.subject===f);$('moduleTable').innerHTML=list.length?list.map(m=>`<tr><td>${esc(m.subject)}</td><td><strong>${esc(m.name)}</strong></td><td style="min-width:100px"><div class="bar"><span style="width:${m.progress}%"></span></div><span class="tiny muted">${m.progress}%</span></td><td><span class="status ${m.status==='已掌握'?'done':m.status==='学习中'?'partial':''}">${esc(m.status)}</span></td><td><button class="btn small" onclick="updateModule('${m.id}')">更新</button> <button class="btn small ghost" onclick="removeModule('${m.id}')">删除</button></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">暂无知识模块，添加第一条模块记录吧。</div></td></tr>'}
+window.updateModule=id=>{let m=data.modules.find(x=>x.id===id);let p=prompt('更新掌握进度（0–100）',m.progress);if(p===null)return;m.progress=Math.max(0,Math.min(100,Number(p)||0));let st=prompt('状态：待学习 / 学习中 / 待复习 / 已掌握',m.status);if(st!==null)m.status=st;save()};window.removeModule=id=>{if(confirm('删除该模块？')){data.modules=data.modules.filter(x=>x.id!==id);save()}};
+function renderRecords(){let r=[...data.records].sort((a,b)=>b.date.localeCompare(a.date));$('recordHistory').innerHTML=r.length?r.slice(0,12).map(x=>`<div class="task"><div class="task-text"><b>${esc(x.date)} · ${x.hours}小时</b><div class="tiny muted">睡眠 ${x.sleep}h · ${esc(x.energy)} · ${esc(x.subjectStatus||'')}</div><div class="tiny">${esc(x.progress||'')}</div></div><button class="btn small ghost" onclick="deleteRecord('${x.date}')">×</button></div>`).join(''):'<div class="empty">还没有每日记录。</div>'}
+window.deleteRecord=d=>{if(confirm('删除这条记录？')){data.records=data.records.filter(x=>x.date!==d);save()}};
+function renderLife(){$('lifeHistory').innerHTML=data.life.length?[...data.life].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(x=>`<div class="task"><div class="task-text"><b>${esc(x.date)} · ${esc(x.mood)}</b><div class="tiny muted">睡眠 ${x.sleep}h · 运动 ${x.exercise}分钟 · 精力${esc(x.energy)}</div><div class="tiny">${esc(x.note||'')}</div></div></div>`).join(''):'<div class="empty">还没有生活记录。</div>'}
+function renderGoals(){$('goalList').innerHTML=data.goals.length?data.goals.map(g=>`<div class="task"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${g.id}',this.checked)"><div class="task-text"><b>${esc(g.title)}</b><div class="tiny muted">${esc(g.area)} · 截止 ${esc(g.due||'未设置')}</div><div class="tiny muted">${esc(g.metric||'未设置衡量标准')}</div></div><button class="btn small ghost" onclick="removeGoal('${g.id}')">×</button></div>`).join(''):'<div class="empty">还没有目标。</div>';$('reviewHistory').innerHTML=data.reviews.length?[...data.reviews].reverse().slice(0,5).map(r=>`<div class="task"><div class="task-text"><b>${esc(r.date)} 复盘</b><div class="tiny muted">有效：${esc(r.good||'—')}</div><div class="tiny muted">调整：${esc(r.change||'—')}</div><div class="tiny">下一步：${esc(r.next||'—')}</div></div></div>`).join(''):'<div class="empty">暂无复盘。</div>'}
+window.toggleGoal=(id,v)=>{let g=data.goals.find(x=>x.id===id);g.done=v;save()};window.removeGoal=id=>{data.goals=data.goals.filter(x=>x.id!==id);save()};
+function renderProfile(){let p=data.profile;['stage','location','education','career','principles','constraints','other'].forEach(k=>{let el=$('profile'+k[0].toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=p[k]||''})}
+function renderDashboard(){let records=data.records;let hours=records.filter(r=>r.date===today()).reduce((a,b)=>a+(Number(b.hours)||0),0);$('dashStudy').textContent=hours+'h';let dates=[...new Set(records.map(r=>r.date))].sort().reverse();let streak=0,d=new Date();for(let i=0;i<365;i++){let key=d.toLocaleDateString('en-CA');if(dates.includes(key)){streak++;d.setDate(d.getDate()-1)}else if(i===0){d.setDate(d.getDate()-1);if(dates.includes(d.toLocaleDateString('en-CA'))){streak++;d.setDate(d.getDate()-1)}else break}else break}$('dashStreak').textContent=streak;let last=data.reviews[data.reviews.length-1];$('dashReview').innerHTML=last?`<b>${esc(last.date)}</b><p>${esc(last.next||last.good||'已完成复盘')}</p>`:'还没有复盘记录。完成一天后，在「目标与复盘」中留下记录。'}
+function renderAll(){renderSchedule();renderTasks();renderSubjects();renderRecords();renderLife();renderGoals();renderProfile();renderDashboard();$('backupInfo').textContent=`当前数据：${data.subjects.length}门科目、${data.modules.length}个知识模块、${data.records.length}条学习记录、${data.life.length}条生活记录。`}
+$('taskForm').onsubmit=e=>{e.preventDefault();data.tasks.push({id:crypto.randomUUID(),date:today(),title:$('taskTitle').value,area:$('taskArea').value,priority:$('taskPriority').value,minutes:Number($('taskMinutes').value)||45,done:false});e.target.reset();$('taskMinutes').value=45;save()};
+$('quickAdd').onclick=()=>{go('schedule');$('taskTitle').focus()};
+$('resetSchedule').onclick=()=>{if(confirm('恢复默认固定日程？')){data.schedule=structuredClone(defaultSchedule);save()}};
+$('moduleForm').onsubmit=e=>{e.preventDefault();data.modules.push({id:crypto.randomUUID(),subject:$('moduleSubject').value,name:$('moduleName').value,progress:Number($('moduleProgress').value)||0,status:$('moduleStatus').value});e.target.reset();save()};
+$('moduleFilter').onchange=renderModules;
+$('recordDate').value=today();$('lifeDate').value=today();$('reviewDate').value=today();
+$('recordSubjects').innerHTML=data.subjects.map(s=>`<div class="field"><label>${s.name}</label><select data-subject="${s.name}"><option>完成</option><option>部分</option><option>未完成</option></select></div>`).join('');
+$('recordForm').onsubmit=e=>{e.preventDefault();let status=[...document.querySelectorAll('[data-subject]')].map(x=>x.dataset.subject+':'+x.value).join('；');let r={date:$('recordDate').value,hours:Number($('recordHours').value)||0,sleep:Number($('recordSleep').value)||0,energy:$('recordEnergy').value,subjectStatus:status,progress:$('recordProgress').value,issue:$('recordIssue').value};data.records=data.records.filter(x=>x.date!==r.date);data.records.push(r);save();alert('每日记录已保存。')};
+$('lifeForm').onsubmit=e=>{e.preventDefault();let l={date:$('lifeDate').value,sleep:Number($('lifeSleep').value)||0,exercise:Number($('lifeExercise').value)||0,energy:$('lifeEnergy').value,mood:$('lifeMood').value,free:Number($('lifeFree').value)||0,note:$('lifeNote').value};data.life=data.life.filter(x=>x.date!==l.date);data.life.push(l);save();alert('生活记录已保存。')};
+$('goalForm').onsubmit=e=>{e.preventDefault();data.goals.push({id:crypto.randomUUID(),title:$('goalTitle').value,area:$('goalArea').value,due:$('goalDue').value,metric:$('goalMetric').value,done:false});e.target.reset();save()};
+$('reviewForm').onsubmit=e=>{e.preventDefault();data.reviews.push({date:$('reviewDate').value,good:$('reviewGood').value,change:$('reviewChange').value,next:$('reviewNext').value});e.target.reset();$('reviewDate').value=today();save();alert('复盘已保存。')};
+$('profileForm').onsubmit=e=>{e.preventDefault();['stage','location','education','career','principles','constraints','other'].forEach(k=>data.profile[k]=$('profile'+k[0].toUpperCase()+k.slice(1)).value);save();alert('个人档案已保存。')};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-os-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v.subjects||!v.schedule)throw Error('格式不正确');if(confirm('导入将覆盖当前数据，建议先导出备份。继续吗？')){data={...structuredClone(defaults),...v};save();alert('导入成功。')}}catch(err){alert('导入失败：'+err.message)}e.target.value=''};
+$('clearBtn').onclick=()=>{if(confirm('确定清空全部本地数据？建议先导出备份。')){data=structuredClone(defaults);save();alert('本地数据已重置。')}};
+renderAll();
+</script>
+</body></html>
